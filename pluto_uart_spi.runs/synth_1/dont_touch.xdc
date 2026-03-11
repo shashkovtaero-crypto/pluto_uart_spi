@@ -12,14 +12,14 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_proc
 # IP: bd/system/ip/system_axi_uartlite_0_1/system_axi_uartlite_0_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_axi_uartlite_0_1 || ORIG_REF_NAME==system_axi_uartlite_0_1} -quiet] -quiet
 
+# IP: bd/system/ip/system_xbar_0/system_xbar_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_xbar_0 || ORIG_REF_NAME==system_xbar_0} -quiet] -quiet
+
 # IP: bd/system/ip/system_ps7_0_axi_periph_1/system_ps7_0_axi_periph_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_ps7_0_axi_periph_1 || ORIG_REF_NAME==system_ps7_0_axi_periph_1} -quiet] -quiet
 
 # IP: bd/system/ip/system_rst_ps7_0_50M_1/system_rst_ps7_0_50M_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_rst_ps7_0_50M_1 || ORIG_REF_NAME==system_rst_ps7_0_50M_1} -quiet] -quiet
-
-# IP: bd/system/ip/system_xbar_0/system_xbar_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_xbar_0 || ORIG_REF_NAME==system_xbar_0} -quiet] -quiet
 
 # IP: bd/system/ip/system_axi_quad_spi_0_1/system_axi_quad_spi_0_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_axi_quad_spi_0_1 || ORIG_REF_NAME==system_axi_quad_spi_0_1} -quiet] -quiet
@@ -68,4 +68,4 @@ set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filte
 
 # XDC: d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_auto_pc_0/system_auto_pc_0_ooc.xdc
 
-# XDC: D:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/system_ooc.xdc
+# XDC: d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/system_ooc.xdc

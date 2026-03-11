@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date                      : Mon Mar  9 22:47:06 2026
+| Date                      : Wed Mar 11 22:47:05 2026
 | Host                      : ADMIN-PC running 64-bit major release  (build 9200)
 | Command                   : report_io -file system_wrapper_io_placed.rpt
 | Design                    : system_wrapper
@@ -54,7 +54,7 @@ Table of Contents
 | A17        | FIXED_IO_mio[20]    |            | PS_MIO20_501            | INOUT         | LVCMOS18          |         |          8 | SLOW |                     |                 NONE |         | FIXED      | PULLUP    |          |      | NONE             |              |                   |              |
 | A18        |                     |            | GND                     | GND           |                   |         |            |      |                     |                      |     0.0 |            |           |          |      |                  |              |                   |              |
 | A19        | FIXED_IO_mio[16]    |            | PS_MIO16_501            | INOUT         | LVCMOS18          |         |          8 | SLOW |                     |                 NONE |         | FIXED      | PULLUP    |          |      | NONE             |              |                   |              |
-| A20        | AD9361_SPI_ss_io[0] | High Range | IO_L2N_T0_AD8N_35       | BIDIR         | LVCMOS18          |      35 |         12 | SLOW |                     |            FP_VTT_50 |         | FIXED      |           |          |      | NONE             |              |                   |              |
+| A20        | AD9361_SPI_ss_io[0] | High Range | IO_L2N_T0_AD8N_35       | BIDIR         | LVCMOS18          |      35 |         12 | SLOW |                     |            FP_VTT_50 |         | FIXED      | PULLUP    |          |      | NONE             |              |                   |              |
 | B1         |                     |            | GND                     | GND           |                   |         |            |      |                     |                      |     0.0 |            |           |          |      |                  |              |                   |              |
 | B2         | DDR_dqs_n[0]        |            | PS_DDR_DQS_N0_502       | INOUT         | DIFF_SSTL15_T_DCI |         |            | FAST |                     |            FP_VTT_50 |         | FIXED      |           |          |      | SPLIT            |              |                   |              |
 | B3         | DDR_dq[1]           |            | PS_DDR_DQ1_502          | INOUT         | SSTL15_T_DCI      |         |            | FAST |           DCI SPLIT |            FP_VTT_50 |         | FIXED      |           |          |      | SPLIT            |              |                   |              |

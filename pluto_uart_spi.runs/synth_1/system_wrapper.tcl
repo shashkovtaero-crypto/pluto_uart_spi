@@ -95,6 +95,7 @@ set_property parent.project_path D:/xilinx_workspace/pluto_uart_spi/pluto_uart_s
 set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
+set_property ip_output_repo d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
@@ -114,7 +115,7 @@ set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pl
 set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_axi_gpio_0_0/system_axi_gpio_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_axi_gpio_0_0/system_axi_gpio_0_0.xdc]
 set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_auto_pc_0/system_auto_pc_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all D:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/system_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/system_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

@@ -1,13 +1,14 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC8B59EB59A4F6EB",
+      "boundary_crc": "0xC8B59EB1FF5B351",
       "device": "xc7z010clg400-1",
       "gen_directory": "../../../../pluto_uart_spi.gen/sources_1/bd/system",
       "name": "system",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "None",
-      "tool_version": "2022.2"
+      "tool_version": "2022.2",
+      "validated": "true"
     },
     "design_tree": {
       "processing_system7_0": "",
@@ -237,11 +238,15 @@
           },
           "SS_I": {
             "physical_name": "AD9361_SPI_ss_i",
-            "direction": "I"
+            "direction": "I",
+            "left": "0",
+            "right": "0"
           },
           "SS_O": {
             "physical_name": "AD9361_SPI_ss_o",
-            "direction": "O"
+            "direction": "O",
+            "left": "0",
+            "right": "0"
           },
           "SS_T": {
             "physical_name": "AD9361_SPI_ss_t",

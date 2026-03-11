@@ -41,6 +41,7 @@ set_property PACKAGE_PIN C20  [get_ports {AD9361_SPI_io1_io}]
 set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_io1_io}]
 
 # SPI_ENB IO_L2N_T0_AD8N_35 ? CSN  
+set_property PULLUP true [get_ports {AD9361_SPI_ss_io[0]}]
 set_property PACKAGE_PIN A20  [get_ports {AD9361_SPI_ss_io[0]}]
 set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_ss_io[0]}]
 
