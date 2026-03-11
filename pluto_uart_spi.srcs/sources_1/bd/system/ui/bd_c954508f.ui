@@ -1,0 +1,42 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.04159",
+   "Default View_TopLeft":"844,-572",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS-threadsafe
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 5 -x 1700 -y -430 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 5 -x 1700 -y -400 -defaultsOSRD
+preplace port port-id_uart_rtl_rxd -pg 1 -lvl 0 -x -20 -y -70 -defaultsOSRD
+preplace port port-id_uart_rtl_txd -pg 1 -lvl 5 -x 1700 -y -460 -defaultsOSRD
+preplace port AD9361_SPI -pg 1 -lvl 5 -x 1700 -y -320 -defaultsOSRD
+preplace portBus ad9361_ctrl -pg 1 -lvl 5 -x 1700 -y -550 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 2 -x 750 -y 0 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 1 -x 380 -y 220 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1500 -y -320 -defaultsOSRD
+preplace inst rst_ps7_0_50M -pg 1 -lvl 3 -x 1140 -y 110 -defaultsOSRD
+preplace inst axi_quad_spi_0 -pg 1 -lvl 1 -x 380 -y -210 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 380 -y -560 -defaultsOSRD
+preplace netloc axi_gpio_0_gpio_io_o 1 1 4 NJ -550 NJ -550 NJ -550 NJ
+preplace netloc axi_uartlite_0_tx 1 1 4 530J -190 NJ -190 1320J -480 1640J
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 10 80 540 -120 970 -160 1340
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 2 1 950 40n
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 0 4 20 100 560J -100 NJ -100 1360
+preplace netloc rx_0_1 1 0 2 0J 130 510
+preplace netloc processing_system7_0_DDR 1 2 3 940J -200 1310 -490 1680
+preplace netloc processing_system7_0_FIXED_IO 1 2 3 960J -140 N -140 1670
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 2 950J -180 1330
+preplace netloc ps7_0_axi_periph_M00_AXI 1 0 5 40 90 550J -110 NJ -110 NJ -110 1660
+preplace netloc ps7_0_axi_periph_M01_AXI 1 0 5 40 70 520J -130 NJ -130 NJ -130 1650
+preplace netloc ps7_0_axi_periph_M02_AXI 1 0 5 30 50 510J -150 NJ -150 NJ -150 1640
+preplace netloc axi_quad_spi_0_SPI_0 1 1 4 510J -170 NJ -170 1350J -160 1680J
+levelinfo -pg 1 -20 380 750 1140 1500 1700
+pagesize -pg 1 -db -bbox -sgen -140 -720 1850 480
+"
+}
+{
+   "da_axi4_cnt":"5",
+   "da_board_cnt":"6",
+   "da_clkrst_cnt":"2",
+   "da_ps7_cnt":"1"
+}
