@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-//Date        : Wed Mar 11 22:44:12 2026
+//Date        : Sat Mar 14 12:41:17 2026
 //Host        : ADMIN-PC running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
@@ -710,21 +710,9 @@ module s00_couplers_imp_11SE3QO
         .s_axi_wvalid(s00_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=12,numReposBlks=7,numNonXlnxBlks=0,numHierBlks=5,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_board_cnt=6,da_clkrst_cnt=2,da_ps7_cnt=1,synth_mode=Global}" *) (* HW_HANDOFF = "system.hwdef" *) 
+(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=15,numReposBlks=10,numNonXlnxBlks=0,numHierBlks=5,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_board_cnt=6,da_clkrst_cnt=2,da_ps7_cnt=1,synth_mode=Global}" *) (* HW_HANDOFF = "system.hwdef" *) 
 module system
-   (AD9361_SPI_io0_i,
-    AD9361_SPI_io0_o,
-    AD9361_SPI_io0_t,
-    AD9361_SPI_io1_i,
-    AD9361_SPI_io1_o,
-    AD9361_SPI_io1_t,
-    AD9361_SPI_sck_i,
-    AD9361_SPI_sck_o,
-    AD9361_SPI_sck_t,
-    AD9361_SPI_ss_i,
-    AD9361_SPI_ss_o,
-    AD9361_SPI_ss_t,
-    DDR_addr,
+   (DDR_addr,
     DDR_ba,
     DDR_cas_n,
     DDR_ck_n,
@@ -746,20 +734,12 @@ module system
     FIXED_IO_ps_porb,
     FIXED_IO_ps_srstb,
     ad9361_ctrl,
+    spi0_csn_o,
+    spi0_miso_i,
+    spi0_mosi_o,
+    spi0_sck_o,
     uart_rtl_rxd,
     uart_rtl_txd);
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) input AD9361_SPI_io0_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_io0_o;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_io0_t;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) input AD9361_SPI_io1_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_io1_o;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_io1_t;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) input AD9361_SPI_sck_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_sck_o;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_sck_t;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) input [0:0]AD9361_SPI_ss_i;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output [0:0]AD9361_SPI_ss_o;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:spi:1.0 AD9361_SPI " *) output AD9361_SPI_ss_t;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR ADDR" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DDR, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]DDR_addr;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR BA" *) inout [2:0]DDR_ba;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CAS_N" *) inout DDR_cas_n;
@@ -782,22 +762,14 @@ module system
   (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO PS_PORB" *) inout FIXED_IO_ps_porb;
   (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO PS_SRSTB" *) inout FIXED_IO_ps_srstb;
   output [2:0]ad9361_ctrl;
+  output [0:0]spi0_csn_o;
+  input spi0_miso_i;
+  output spi0_mosi_o;
+  output spi0_sck_o;
   input uart_rtl_rxd;
   output uart_rtl_txd;
 
   wire [2:0]axi_gpio_0_gpio_io_o;
-  wire axi_quad_spi_0_SPI_0_IO0_I;
-  wire axi_quad_spi_0_SPI_0_IO0_O;
-  wire axi_quad_spi_0_SPI_0_IO0_T;
-  wire axi_quad_spi_0_SPI_0_IO1_I;
-  wire axi_quad_spi_0_SPI_0_IO1_O;
-  wire axi_quad_spi_0_SPI_0_IO1_T;
-  wire axi_quad_spi_0_SPI_0_SCK_I;
-  wire axi_quad_spi_0_SPI_0_SCK_O;
-  wire axi_quad_spi_0_SPI_0_SCK_T;
-  wire [0:0]axi_quad_spi_0_SPI_0_SS_I;
-  wire [0:0]axi_quad_spi_0_SPI_0_SS_O;
-  wire axi_quad_spi_0_SPI_0_SS_T;
   wire axi_uartlite_0_tx;
   wire [14:0]processing_system7_0_DDR_ADDR;
   wire [2:0]processing_system7_0_DDR_BA;
@@ -860,6 +832,9 @@ module system
   wire processing_system7_0_M_AXI_GP0_WREADY;
   wire [3:0]processing_system7_0_M_AXI_GP0_WSTRB;
   wire processing_system7_0_M_AXI_GP0_WVALID;
+  wire processing_system7_0_SPI0_MOSI_O;
+  wire processing_system7_0_SPI0_SCLK_O;
+  wire processing_system7_0_SPI0_SS_O;
   wire [31:0]ps7_0_axi_periph_M00_AXI_ARADDR;
   wire ps7_0_axi_periph_M00_AXI_ARREADY;
   wire [0:0]ps7_0_axi_periph_M00_AXI_ARVALID;
@@ -913,21 +888,17 @@ module system
   wire ps7_0_axi_periph_M02_AXI_WVALID;
   wire [0:0]rst_ps7_0_50M_peripheral_aresetn;
   wire rx_0_1;
+  wire [0:0]spi0_gnd_dout;
+  wire spi0_miso_i_1;
+  wire [0:0]spi0_ss_slice_Dout;
+  wire [0:0]spi0_vcc_dout;
 
-  assign AD9361_SPI_io0_o = axi_quad_spi_0_SPI_0_IO0_O;
-  assign AD9361_SPI_io0_t = axi_quad_spi_0_SPI_0_IO0_T;
-  assign AD9361_SPI_io1_o = axi_quad_spi_0_SPI_0_IO1_O;
-  assign AD9361_SPI_io1_t = axi_quad_spi_0_SPI_0_IO1_T;
-  assign AD9361_SPI_sck_o = axi_quad_spi_0_SPI_0_SCK_O;
-  assign AD9361_SPI_sck_t = axi_quad_spi_0_SPI_0_SCK_T;
-  assign AD9361_SPI_ss_o[0] = axi_quad_spi_0_SPI_0_SS_O;
-  assign AD9361_SPI_ss_t = axi_quad_spi_0_SPI_0_SS_T;
   assign ad9361_ctrl[2:0] = axi_gpio_0_gpio_io_o;
-  assign axi_quad_spi_0_SPI_0_IO0_I = AD9361_SPI_io0_i;
-  assign axi_quad_spi_0_SPI_0_IO1_I = AD9361_SPI_io1_i;
-  assign axi_quad_spi_0_SPI_0_SCK_I = AD9361_SPI_sck_i;
-  assign axi_quad_spi_0_SPI_0_SS_I = AD9361_SPI_ss_i[0];
   assign rx_0_1 = uart_rtl_rxd;
+  assign spi0_csn_o[0] = spi0_ss_slice_Dout;
+  assign spi0_miso_i_1 = spi0_miso_i;
+  assign spi0_mosi_o = processing_system7_0_SPI0_MOSI_O;
+  assign spi0_sck_o = processing_system7_0_SPI0_SCLK_O;
   assign uart_rtl_txd = axi_uartlite_0_tx;
   system_axi_gpio_0_0 axi_gpio_0
        (.gpio_io_o(axi_gpio_0_gpio_io_o),
@@ -952,12 +923,8 @@ module system
         .s_axi_wvalid(ps7_0_axi_periph_M02_AXI_WVALID));
   system_axi_quad_spi_0_1 axi_quad_spi_0
        (.ext_spi_clk(processing_system7_0_FCLK_CLK0),
-        .io0_i(axi_quad_spi_0_SPI_0_IO0_I),
-        .io0_o(axi_quad_spi_0_SPI_0_IO0_O),
-        .io0_t(axi_quad_spi_0_SPI_0_IO0_T),
-        .io1_i(axi_quad_spi_0_SPI_0_IO1_I),
-        .io1_o(axi_quad_spi_0_SPI_0_IO1_O),
-        .io1_t(axi_quad_spi_0_SPI_0_IO1_T),
+        .io0_i(1'b0),
+        .io1_i(1'b0),
         .s_axi_aclk(processing_system7_0_FCLK_CLK0),
         .s_axi_araddr(ps7_0_axi_periph_M01_AXI_ARADDR[6:0]),
         .s_axi_aresetn(rst_ps7_0_50M_peripheral_aresetn),
@@ -977,12 +944,8 @@ module system
         .s_axi_wready(ps7_0_axi_periph_M01_AXI_WREADY),
         .s_axi_wstrb(ps7_0_axi_periph_M01_AXI_WSTRB),
         .s_axi_wvalid(ps7_0_axi_periph_M01_AXI_WVALID),
-        .sck_i(axi_quad_spi_0_SPI_0_SCK_I),
-        .sck_o(axi_quad_spi_0_SPI_0_SCK_O),
-        .sck_t(axi_quad_spi_0_SPI_0_SCK_T),
-        .ss_i(axi_quad_spi_0_SPI_0_SS_I),
-        .ss_o(axi_quad_spi_0_SPI_0_SS_O),
-        .ss_t(axi_quad_spi_0_SPI_0_SS_T));
+        .sck_i(1'b0),
+        .ss_i(1'b0));
   system_axi_uartlite_0_1 axi_uartlite_0
        (.rx(rx_0_1),
         .s_axi_aclk(processing_system7_0_FCLK_CLK0),
@@ -1067,7 +1030,14 @@ module system
         .M_AXI_GP0_WVALID(processing_system7_0_M_AXI_GP0_WVALID),
         .PS_CLK(FIXED_IO_ps_clk),
         .PS_PORB(FIXED_IO_ps_porb),
-        .PS_SRSTB(FIXED_IO_ps_srstb));
+        .PS_SRSTB(FIXED_IO_ps_srstb),
+        .SPI0_MISO_I(spi0_miso_i_1),
+        .SPI0_MOSI_I(spi0_gnd_dout),
+        .SPI0_MOSI_O(processing_system7_0_SPI0_MOSI_O),
+        .SPI0_SCLK_I(spi0_gnd_dout),
+        .SPI0_SCLK_O(processing_system7_0_SPI0_SCLK_O),
+        .SPI0_SS_I(spi0_vcc_dout),
+        .SPI0_SS_O(processing_system7_0_SPI0_SS_O));
   system_ps7_0_axi_periph_1 ps7_0_axi_periph
        (.ACLK(processing_system7_0_FCLK_CLK0),
         .ARESETN(rst_ps7_0_50M_peripheral_aresetn),
@@ -1175,6 +1145,13 @@ module system
         .mb_debug_sys_rst(1'b0),
         .peripheral_aresetn(rst_ps7_0_50M_peripheral_aresetn),
         .slowest_sync_clk(processing_system7_0_FCLK_CLK0));
+  system_spi0_gnd_1 spi0_gnd
+       (.dout(spi0_gnd_dout));
+  system_spi0_ss_slice_1 spi0_ss_slice
+       (.Din({processing_system7_0_SPI0_SS_O,processing_system7_0_SPI0_SS_O,processing_system7_0_SPI0_SS_O}),
+        .Dout(spi0_ss_slice_Dout));
+  system_spi0_vcc_1 spi0_vcc
+       (.dout(spi0_vcc_dout));
 endmodule
 
 module system_ps7_0_axi_periph_1

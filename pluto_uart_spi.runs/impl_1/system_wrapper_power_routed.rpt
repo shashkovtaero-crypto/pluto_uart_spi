@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date             : Wed Mar 11 22:47:34 2026
+| Date             : Sat Mar 14 12:44:57 2026
 | Host             : ADMIN-PC running 64-bit major release  (build 9200)
 | Command          : report_power -file system_wrapper_power_routed.rpt -pb system_wrapper_power_summary_routed.pb -rpx system_wrapper_power_routed.rpx
 | Design           : system_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.395        |
+| Total On-Chip Power (W)  | 1.386        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.280        |
+| Dynamic (W)              | 1.271        |
 | Device Static (W)        | 0.115        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 68.9         |
-| Junction Temperature (C) | 41.1         |
+| Max Ambient (C)          | 69.0         |
+| Junction Temperature (C) | 41.0         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -53,18 +53,18 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.003 |        3 |       --- |             --- |
-| Slice Logic              |     0.001 |     2949 |       --- |             --- |
-|   LUT as Logic           |     0.001 |      916 |     17600 |            5.20 |
-|   Register               |    <0.001 |     1344 |     35200 |            3.82 |
+| Slice Logic              |     0.001 |     2932 |       --- |             --- |
+|   LUT as Logic           |    <0.001 |      915 |     17600 |            5.20 |
+|   Register               |    <0.001 |     1332 |     35200 |            3.78 |
 |   CARRY4                 |    <0.001 |       18 |      4400 |            0.41 |
 |   LUT as Distributed RAM |    <0.001 |       12 |      6000 |            0.20 |
 |   LUT as Shift Register  |    <0.001 |       72 |      6000 |            1.20 |
-|   Others                 |     0.000 |      284 |       --- |             --- |
-| Signals                  |     0.001 |     2022 |       --- |             --- |
+|   Others                 |     0.000 |      282 |       --- |             --- |
+| Signals                  |     0.001 |     2010 |       --- |             --- |
 | I/O                      |    <0.001 |        9 |       100 |            9.00 |
-| PS7                      |     1.274 |        1 |       --- |             --- |
+| PS7                      |     1.265 |        1 |       --- |             --- |
 | Static Power             |     0.115 |          |           |                 |
-| Total                    |     1.395 |          |           |                 |
+| Total                    |     1.386 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -74,7 +74,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.012 |       0.006 |      0.006 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.011 |       0.005 |      0.006 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -87,9 +87,9 @@ Table of Contents
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccpint   |       1.000 |     0.694 |       0.667 |      0.027 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.688 |       0.661 |      0.027 |       NA    | Unspecified | NA         |
 | Vccpaux   |       1.800 |     0.036 |       0.026 |      0.010 |       NA    | Unspecified | NA         |
-| Vccpll    |       1.800 |     0.018 |       0.015 |      0.003 |       NA    | Unspecified | NA         |
+| Vccpll    |       1.800 |     0.017 |       0.014 |      0.003 |       NA    | Unspecified | NA         |
 | Vcco_ddr  |       1.500 |     0.356 |       0.354 |      0.002 |       NA    | Unspecified | NA         |
 | Vcco_mio0 |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco_mio1 |       1.800 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
@@ -150,13 +150,13 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| system_wrapper           |     1.280 |
-|   system_i               |     1.279 |
+| system_wrapper           |     1.271 |
+|   system_i               |     1.271 |
 |     axi_quad_spi_0       |     0.002 |
 |       U0                 |     0.002 |
-|     processing_system7_0 |     1.274 |
-|       inst               |     1.274 |
-|     ps7_0_axi_periph     |     0.003 |
+|     processing_system7_0 |     1.265 |
+|       inst               |     1.265 |
+|     ps7_0_axi_periph     |     0.002 |
 |       s00_couplers       |     0.002 |
 +--------------------------+-----------+
 

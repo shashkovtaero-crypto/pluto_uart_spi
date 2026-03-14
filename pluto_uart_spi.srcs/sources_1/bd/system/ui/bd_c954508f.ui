@@ -1,37 +1,49 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"1.04159",
-   "Default View_TopLeft":"844,-572",
+   "Default View_ScaleFactor":"0.641174",
+   "Default View_TopLeft":"-112,-508",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS-threadsafe
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 5 -x 1710 -y -430 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 5 -x 1710 -y -400 -defaultsOSRD
-preplace port AD9361_SPI -pg 1 -lvl 5 -x 1710 -y -320 -defaultsOSRD
+preplace port DDR -pg 1 -lvl 5 -x 1790 -y -430 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 5 -x 1790 -y -400 -defaultsOSRD
 preplace port port-id_uart_rtl_rxd -pg 1 -lvl 0 -x -20 -y -70 -defaultsOSRD
-preplace port port-id_uart_rtl_txd -pg 1 -lvl 5 -x 1710 -y -460 -defaultsOSRD
-preplace portBus ad9361_ctrl -pg 1 -lvl 5 -x 1710 -y -550 -defaultsOSRD
-preplace inst processing_system7_0 -pg 1 -lvl 2 -x 750 -y 0 -defaultsOSRD
+preplace port port-id_uart_rtl_txd -pg 1 -lvl 5 -x 1790 -y -460 -defaultsOSRD
+preplace port port-id_spi0_sck_o -pg 1 -lvl 5 -x 1790 -y -740 -defaultsOSRD
+preplace port port-id_spi0_mosi_o -pg 1 -lvl 5 -x 1790 -y -770 -defaultsOSRD
+preplace port port-id_spi0_miso_i -pg 1 -lvl 0 -x -20 -y -800 -defaultsOSRD
+preplace portBus ad9361_ctrl -pg 1 -lvl 5 -x 1790 -y -550 -defaultsOSRD
+preplace portBus spi0_csn_o -pg 1 -lvl 5 -x 1790 -y -110 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 2 -x 750 -y 140 -defaultsOSRD
 preplace inst axi_uartlite_0 -pg 1 -lvl 1 -x 380 -y 220 -defaultsOSRD
-preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1510 -y -320 -defaultsOSRD
-preplace inst rst_ps7_0_50M -pg 1 -lvl 3 -x 1140 -y 110 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1580 -y -320 -defaultsOSRD
+preplace inst rst_ps7_0_50M -pg 1 -lvl 3 -x 1210 -y 110 -defaultsOSRD
 preplace inst axi_quad_spi_0 -pg 1 -lvl 1 -x 380 -y -210 -defaultsOSRD
 preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 380 -y -560 -defaultsOSRD
+preplace inst spi0_gnd -pg 1 -lvl 3 -x 1210 -y -720 -defaultsOSRD
+preplace inst spi0_vcc -pg 1 -lvl 2 -x 750 -y -720 -defaultsOSRD
+preplace inst spi0_ss_slice -pg 1 -lvl 3 -x 1210 -y -110 -defaultsOSRD
 preplace netloc axi_gpio_0_gpio_io_o 1 1 4 NJ -550 NJ -550 NJ -550 NJ
-preplace netloc axi_uartlite_0_tx 1 1 4 520J -200 NJ -200 1320J -480 1650J
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 10 -10 550 -120 960 -150 1340
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 2 1 940 40n
-preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 0 4 20 -20 540J -100 NJ -100 1370
-preplace netloc rx_0_1 1 0 2 0J 10 510
-preplace netloc processing_system7_0_DDR 1 2 3 940J -210 1310 -490 1690
-preplace netloc processing_system7_0_FIXED_IO 1 2 3 970J -120 N -120 1680
-preplace netloc processing_system7_0_M_AXI_GP0 1 2 2 950J -190 1330
-preplace netloc ps7_0_axi_periph_M00_AXI 1 0 5 40 0 530J -110 NJ -110 NJ -110 1670
-preplace netloc ps7_0_axi_periph_M01_AXI 1 0 5 40 -410 550J -180 NJ -180 1360J -140 1660
-preplace netloc ps7_0_axi_periph_M02_AXI 1 0 5 30 -400 540J -170 NJ -170 1350J -150 1650
-preplace netloc axi_quad_spi_0_SPI_0 1 1 4 510J -160 NJ -160 NJ -160 1690J
-levelinfo -pg 1 -20 380 750 1140 1510 1710
-pagesize -pg 1 -db -bbox -sgen -140 -720 1860 480
+preplace netloc axi_uartlite_0_tx 1 1 4 520J -500 NJ -500 NJ -500 1770J
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 30 -10 530 -40 1030 -170 1420
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 2 1 1040 90n
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 0 4 40 -400 530J -180 NJ -180 1430
+preplace netloc rx_0_1 1 0 2 0J -20 510
+preplace netloc processing_system7_0_SPI0_SCLK_O 1 2 3 970J -780 NJ -780 1760
+preplace netloc processing_system7_0_SPI0_MOSI_O 1 2 3 980J -790 NJ -790 1770
+preplace netloc spi0_miso_i_1 1 0 3 0J -790 NJ -790 950
+preplace netloc processing_system7_0_SPI0_SS_O 1 2 1 1020 -110n
+preplace netloc spi0_ss_slice_Dout 1 3 2 NJ -110 N
+preplace netloc spi0_gnd_dout 1 2 2 1010J 10 1380
+preplace netloc spi0_vcc_dout 1 2 1 940 -720n
+preplace netloc processing_system7_0_DDR 1 2 3 960J -210 1390 -490 1760
+preplace netloc processing_system7_0_FIXED_IO 1 2 3 990J -200 1400 -480 1750
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 2 1000J -190 1410
+preplace netloc ps7_0_axi_periph_M00_AXI 1 0 5 10 -800 NJ -800 NJ -800 NJ -800 1740
+preplace netloc ps7_0_axi_periph_M01_AXI 1 0 5 20 -650 NJ -650 NJ -650 NJ -650 1730
+preplace netloc ps7_0_axi_periph_M02_AXI 1 0 5 40 -640 NJ -640 NJ -640 NJ -640 1720
+levelinfo -pg 1 -20 380 750 1210 1580 1790
+pagesize -pg 1 -db -bbox -sgen -140 -820 1940 480
 "
 }
 {

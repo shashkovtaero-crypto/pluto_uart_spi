@@ -99,7 +99,7 @@ set_property ip_output_repo d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.ca
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib D:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.srcs/sources_1/imports/hdl/system_wrapper.v
+read_verilog -library xil_defaultlib d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/hdl/system_wrapper.v
 add_files D:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.srcs/sources_1/bd/system/system.bd
 set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_processing_system7_0_0/system_processing_system7_0_0.xdc]
 set_property used_in_implementation false [get_files -all d:/xilinx_workspace/pluto_uart_spi/pluto_uart_spi.gen/sources_1/bd/system/ip/system_axi_uartlite_0_1/system_axi_uartlite_0_1_board.xdc]

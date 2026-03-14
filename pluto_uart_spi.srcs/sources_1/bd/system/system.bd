@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC8B59EB1FF5B351",
+      "boundary_crc": "0xC4338522C4CD66EA",
       "device": "xc7z010clg400-1",
       "gen_directory": "../../../../pluto_uart_spi.gen/sources_1/bd/system",
       "name": "system",
@@ -24,7 +24,10 @@
       },
       "rst_ps7_0_50M": "",
       "axi_quad_spi_0": "",
-      "axi_gpio_0": ""
+      "axi_gpio_0": "",
+      "spi0_gnd": "",
+      "spi0_vcc": "",
+      "spi0_ss_slice": ""
     },
     "interface_ports": {
       "DDR": {
@@ -194,65 +197,6 @@
             "direction": "IO"
           }
         }
-      },
-      "AD9361_SPI": {
-        "mode": "Master",
-        "vlnv_bus_definition": "xilinx.com:interface:spi:1.0",
-        "vlnv": "xilinx.com:interface:spi_rtl:1.0",
-        "port_maps": {
-          "IO0_I": {
-            "physical_name": "AD9361_SPI_io0_i",
-            "direction": "I"
-          },
-          "IO0_O": {
-            "physical_name": "AD9361_SPI_io0_o",
-            "direction": "O"
-          },
-          "IO0_T": {
-            "physical_name": "AD9361_SPI_io0_t",
-            "direction": "O"
-          },
-          "IO1_I": {
-            "physical_name": "AD9361_SPI_io1_i",
-            "direction": "I"
-          },
-          "IO1_O": {
-            "physical_name": "AD9361_SPI_io1_o",
-            "direction": "O"
-          },
-          "IO1_T": {
-            "physical_name": "AD9361_SPI_io1_t",
-            "direction": "O"
-          },
-          "SCK_I": {
-            "physical_name": "AD9361_SPI_sck_i",
-            "direction": "I"
-          },
-          "SCK_O": {
-            "physical_name": "AD9361_SPI_sck_o",
-            "direction": "O"
-          },
-          "SCK_T": {
-            "physical_name": "AD9361_SPI_sck_t",
-            "direction": "O"
-          },
-          "SS_I": {
-            "physical_name": "AD9361_SPI_ss_i",
-            "direction": "I",
-            "left": "0",
-            "right": "0"
-          },
-          "SS_O": {
-            "physical_name": "AD9361_SPI_ss_o",
-            "direction": "O",
-            "left": "0",
-            "right": "0"
-          },
-          "SS_T": {
-            "physical_name": "AD9361_SPI_ss_t",
-            "direction": "O"
-          }
-        }
       }
     },
     "ports": {
@@ -265,6 +209,20 @@
       "ad9361_ctrl": {
         "direction": "O",
         "left": "2",
+        "right": "0"
+      },
+      "spi0_sck_o": {
+        "direction": "O"
+      },
+      "spi0_mosi_o": {
+        "direction": "O"
+      },
+      "spi0_miso_i": {
+        "direction": "I"
+      },
+      "spi0_csn_o": {
+        "direction": "O",
+        "left": "0",
         "right": "0"
       }
     },
@@ -315,7 +273,7 @@
             "value": "10.000000"
           },
           "PCW_ACT_SPI_PERIPHERAL_FREQMHZ": {
-            "value": "10.000000"
+            "value": "166.666672"
           },
           "PCW_ACT_TPIU_PERIPHERAL_FREQMHZ": {
             "value": "200.000000"
@@ -362,6 +320,9 @@
           "PCW_EN_EMIO_CD_SDIO0": {
             "value": "0"
           },
+          "PCW_EN_EMIO_SPI0": {
+            "value": "1"
+          },
           "PCW_EN_EMIO_WP_SDIO0": {
             "value": "0"
           },
@@ -372,6 +333,9 @@
             "value": "1"
           },
           "PCW_EN_SDIO0": {
+            "value": "1"
+          },
+          "PCW_EN_SPI0": {
             "value": "1"
           },
           "PCW_FPGA_FCLK0_ENABLE": {
@@ -888,6 +852,18 @@
             "value": "100"
           },
           "PCW_SDIO_PERIPHERAL_VALID": {
+            "value": "1"
+          },
+          "PCW_SPI0_PERIPHERAL_ENABLE": {
+            "value": "1"
+          },
+          "PCW_SPI0_SPI0_IO": {
+            "value": "EMIO"
+          },
+          "PCW_SPI_PERIPHERAL_FREQMHZ": {
+            "value": "166.666666"
+          },
+          "PCW_SPI_PERIPHERAL_VALID": {
             "value": "1"
           },
           "PCW_UIPARAM_ACT_DDR_FREQ_MHZ": {
@@ -1587,15 +1563,57 @@
             "value": "3"
           }
         }
+      },
+      "spi0_gnd": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "system_spi0_gnd_1",
+        "xci_path": "ip\\system_spi0_gnd_1\\system_spi0_gnd_1.xci",
+        "inst_hier_path": "spi0_gnd",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0"
+          },
+          "CONST_WIDTH": {
+            "value": "1"
+          }
+        }
+      },
+      "spi0_vcc": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "system_spi0_vcc_1",
+        "xci_path": "ip\\system_spi0_vcc_1\\system_spi0_vcc_1.xci",
+        "inst_hier_path": "spi0_vcc",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "1"
+          },
+          "CONST_WIDTH": {
+            "value": "1"
+          }
+        }
+      },
+      "spi0_ss_slice": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "system_spi0_ss_slice_1",
+        "xci_path": "ip\\system_spi0_ss_slice_1\\system_spi0_ss_slice_1.xci",
+        "inst_hier_path": "spi0_ss_slice",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "0"
+          },
+          "DIN_TO": {
+            "value": "0"
+          },
+          "DIN_WIDTH": {
+            "value": "3"
+          },
+          "DOUT_WIDTH": {
+            "value": "1"
+          }
+        }
       }
     },
     "interface_nets": {
-      "axi_quad_spi_0_SPI_0": {
-        "interface_ports": [
-          "AD9361_SPI",
-          "axi_quad_spi_0/SPI_0"
-        ]
-      },
       "processing_system7_0_DDR": {
         "interface_ports": [
           "DDR",
@@ -1668,6 +1686,24 @@
           "rst_ps7_0_50M/ext_reset_in"
         ]
       },
+      "processing_system7_0_SPI0_MOSI_O": {
+        "ports": [
+          "processing_system7_0/SPI0_MOSI_O",
+          "spi0_mosi_o"
+        ]
+      },
+      "processing_system7_0_SPI0_SCLK_O": {
+        "ports": [
+          "processing_system7_0/SPI0_SCLK_O",
+          "spi0_sck_o"
+        ]
+      },
+      "processing_system7_0_SPI0_SS_O": {
+        "ports": [
+          "processing_system7_0/SPI0_SS_O",
+          "spi0_ss_slice/Din"
+        ]
+      },
       "rst_ps7_0_50M_peripheral_aresetn": {
         "ports": [
           "rst_ps7_0_50M/peripheral_aresetn",
@@ -1685,6 +1721,31 @@
         "ports": [
           "uart_rtl_rxd",
           "axi_uartlite_0/rx"
+        ]
+      },
+      "spi0_gnd_dout": {
+        "ports": [
+          "spi0_gnd/dout",
+          "processing_system7_0/SPI0_SCLK_I",
+          "processing_system7_0/SPI0_MOSI_I"
+        ]
+      },
+      "spi0_miso_i_1": {
+        "ports": [
+          "spi0_miso_i",
+          "processing_system7_0/SPI0_MISO_I"
+        ]
+      },
+      "spi0_ss_slice_Dout": {
+        "ports": [
+          "spi0_ss_slice/Dout",
+          "spi0_csn_o"
+        ]
+      },
+      "spi0_vcc_dout": {
+        "ports": [
+          "spi0_vcc/dout",
+          "processing_system7_0/SPI0_SS_I"
         ]
       }
     },

@@ -27,23 +27,15 @@ set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]
 
 # AD9361 SPI - Bank 35, LVCMOS18 (VCC35 = 1.8V на схеме PLUTOSDR)
-
-# SCK  - IO_L2P_T0_AD8P_35 (из схемы: SPI_CLK)
-set_property PACKAGE_PIN B19  [get_ports {AD9361_SPI_sck_io}]
-set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_sck_io}]
-
-# SPI_DI - IO_L1N_T0_AD0N_35 ?  (MOSI к AD9361)
-set_property PACKAGE_PIN B20  [get_ports {AD9361_SPI_io0_io}]
-set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_io0_io}]
-
-# SPI_DO - IO_L1P_T0_AD0P_35 ?  (MISO от AD9361)  
-set_property PACKAGE_PIN C20  [get_ports {AD9361_SPI_io1_io}]
-set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_io1_io}]
-
-# SPI_ENB IO_L2N_T0_AD8N_35 ? CSN  
-set_property PULLUP true [get_ports {AD9361_SPI_ss_io[0]}]
-set_property PACKAGE_PIN A20  [get_ports {AD9361_SPI_ss_io[0]}]
-set_property IOSTANDARD LVCMOS18 [get_ports {AD9361_SPI_ss_io[0]}]
+set_property PACKAGE_PIN B19 [get_ports spi0_sck_o]
+set_property IOSTANDARD LVCMOS18 [get_ports spi0_sck_o]
+set_property PACKAGE_PIN B20 [get_ports spi0_mosi_o]
+set_property IOSTANDARD LVCMOS18 [get_ports spi0_mosi_o]
+set_property PACKAGE_PIN C20 [get_ports spi0_miso_i]
+set_property IOSTANDARD LVCMOS18 [get_ports spi0_miso_i]
+set_property PACKAGE_PIN A20 [get_ports spi0_csn_o]
+set_property IOSTANDARD LVCMOS18 [get_ports spi0_csn_o]
+set_property PULLUP true [get_ports spi0_csn_o]
 
 #------------------------------------------------------------------------
 # ??? AD9361 RESET - IO_L23N_T3_34 ???????????????????????

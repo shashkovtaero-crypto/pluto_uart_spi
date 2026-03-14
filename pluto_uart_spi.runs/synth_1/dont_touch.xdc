@@ -27,6 +27,15 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_axi_
 # IP: bd/system/ip/system_axi_gpio_0_0/system_axi_gpio_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_axi_gpio_0_0 || ORIG_REF_NAME==system_axi_gpio_0_0} -quiet] -quiet
 
+# IP: bd/system/ip/system_spi0_gnd_1/system_spi0_gnd_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_spi0_gnd_1 || ORIG_REF_NAME==system_spi0_gnd_1} -quiet] -quiet
+
+# IP: bd/system/ip/system_spi0_vcc_1/system_spi0_vcc_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_spi0_vcc_1 || ORIG_REF_NAME==system_spi0_vcc_1} -quiet] -quiet
+
+# IP: bd/system/ip/system_spi0_ss_slice_1/system_spi0_ss_slice_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_spi0_ss_slice_1 || ORIG_REF_NAME==system_spi0_ss_slice_1} -quiet] -quiet
+
 # IP: bd/system/ip/system_auto_pc_0/system_auto_pc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_auto_pc_0 || ORIG_REF_NAME==system_auto_pc_0} -quiet] -quiet
 
